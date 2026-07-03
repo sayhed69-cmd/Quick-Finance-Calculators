@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discount Deducer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">Paise Planner</a></li>
+          <li><a href="converter.html">Kurrency Konverter</a></li>
+          <li><a href="discount-cal.html">Discount Calculator</a></li>
+          <li><a href="bill-split.html">Bill Batwara</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>Discount Deducer</h1>
+        <p>Let's see how much you saved</p>
+      </hgroup>
+    </header>
+
+    <main class="container">
+      <section>
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" placeholder="Enter Total Amount" />
+
+        <label for="discount">Discount Percentage (%):</label>
+        <input
+          type="number"
+          id="discount"
+          placeholder="Enter Discount Percentage"
+        />
+
+        <button id="calculate-btn">Calculate Discount</button>
+      </section>
+
+      <section>
+        <p id="result"></p>
+      </section>
+    </main>
+
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+
+    <script>
+      // 1. Select the elements
+      const amountInput = document.getElementById("amount");
+      const discountInput = document.getElementById("discount");
+      const calculateBtn = document.getElementById("calculate-btn");
+      const resultOutput = document.getElementById("result");
+
+      // 2. Add an event listener to the button
+      calculateBtn.addEventListener("click", function () {
+        // Get the values and convert them to numbers
+        const amount = Number(amountInput.value);
+        const discount = Number(discountInput.value);
+
+        // Simple check to ensure the user entered something
+        if (amountInput.value === "" || discountInput.value === "") {
+          resultOutput.innerText =
+            "Please enter both an amount and a discount percentage.";
+          return; // Stop execution if inputs are empty
+        }
+
+        // Apply formulas
+        const discountValue = (amount * discount) / 100;
+        const finalPrice = amount - discountValue;
+
+        // Display the result securely without syntax errors
+        resultOutput.innerText = `You save: ₹${discountValue.toFixed(
+          2
+        )}. Your final price is: ₹${finalPrice.toFixed(2)}.`;
+      });
+    </script>
+  </body>
+</html>

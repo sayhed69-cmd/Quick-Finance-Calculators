@@ -1,2 +1,2 @@
 # Quick-Finance-Calculators
-Created with CodeSandbox
+A handy collection of everyday financial tools and calculators for quick money management.
